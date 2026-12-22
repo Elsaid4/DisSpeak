@@ -1,4 +1,4 @@
-\# DisSpeak
+# DisSpeak
 
 
 
@@ -8,53 +8,53 @@ Progetto per il corso di Ingegneria del Software.
 
 
 
-\*\*Autori:\*\* Leonardo Ringressi, Elsaid Rexha
+**Autori:** Leonardo Ringressi, Elsaid Rexha
 
 
 
-\## Funzionalità
+## Funzionalità
 
 
 
 Presenti nel backend:
 
-\- registrazione e login
+- registrazione e login
 
-\- creazione, ricerca e iscrizione ai server
+- creazione, ricerca e iscrizione ai server
 
-\- canali testuali con messaggi in tempo reale
+- canali testuali con messaggi in tempo reale
 
 
 
 In sviluppo:
 
-\- autenticazione con Spring Security
+- autenticazione con Spring Security
 
-\- chat private
+- chat private
 
-\- amministrazione dei server e ruoli
+- amministrazione dei server e ruoli
 
-\- collegamento dell'interfaccia al backend
-
-
-
-\## Tecnologie
+- collegamento dell'interfaccia al backend
 
 
 
-\- Java 21, Spring Boot 3.5
-
-\- Spring Data JPA, PostgreSQL
-
-\- Thymeleaf, Bootstrap
-
-\- WebSocket (STOMP)
-
-\- Maven, Lombok
+## Tecnologie
 
 
 
-\## Avvio in locale
+- Java 21, Spring Boot 3.5
+
+- Spring Data JPA, PostgreSQL
+
+- Thymeleaf, Bootstrap
+
+- WebSocket (STOMP)
+
+- Maven, Lombok
+
+
+
+## Avvio in locale
 
 
 
@@ -62,71 +62,71 @@ Requisiti: JDK 21 e PostgreSQL in ascolto sulla porta 5432.
 
 
 
-1\. Creare un database vuoto (le tabelle vengono create all'avvio):
+1. Creare un database vuoto (le tabelle vengono create all'avvio):
 
 
 
-&#x20;  ```sql
+  ```sql
 
-&#x20;  CREATE DATABASE disspeakdb;
+  CREATE DATABASE disspeakdb;
 
-&#x20;  ```
-
-
-
-2\. Impostare la password dell'utente `postgres` e avviare.
+  ```
 
 
 
-&#x20;  Windows (PowerShell):
+2. Impostare la password dell'utente `postgres` e avviare.
 
 
 
-&#x20;  ```powershell
-
-&#x20;  $env:DB\_PASSWORD="la-tua-password"
-
-&#x20;  .\\mvnw.cmd spring-boot:run
-
-&#x20;  ```
+  Windows (PowerShell):
 
 
 
-&#x20;  Linux/macOS:
+  ```powershell
+
+  $env:DB_PASSWORD="la-tua-password"
+
+  .mvnw.cmd spring-boot:run
+
+  ```
 
 
 
-&#x20;  ```bash
-
-&#x20;  export DB\_PASSWORD="la-tua-password"
-
-&#x20;  ./mvnw spring-boot:run
-
-&#x20;  ```
+  Linux/macOS:
 
 
 
-3\. Aprire <http://localhost:8080/dashboard>.
+  ```bash
+
+  export DB_PASSWORD="la-tua-password"
+
+  ./mvnw spring-boot:run
+
+  ```
 
 
 
-\## Test
+3. Aprire <http://localhost:8080/dashboard>.
 
 
 
-Richiedono il database attivo e `DB\_PASSWORD` impostata.
+## Test
+
+
+
+Richiedono il database attivo e `DB_PASSWORD` impostata.
 
 
 
 ```powershell
 
-.\\mvnw.cmd test
+.mvnw.cmd test
 
 ```
 
 
 
-\## Struttura del codice
+## Struttura del codice
 
 
 
@@ -134,17 +134,17 @@ In `src/main/java/com/RR/DisSpeak`:
 
 
 
-\- `config`: configurazione WebSocket
+- `config`: configurazione WebSocket
 
-\- `controller`: pagine ed endpoint REST
+- `controller`: pagine ed endpoint REST
 
-\- `dto`: dati ricevuti dal client
+- `dto`: dati ricevuti dal client
 
-\- `model/entity`: entità JPA
+- `model/entity`: entità JPA
 
-\- `repository`: accesso al database
+- `repository`: accesso al database
 
-\- `service`: logica applicativa
+- `service`: logica applicativa
 
 
 
