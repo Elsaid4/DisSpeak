@@ -5,6 +5,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 @EnableWebSecurity
@@ -28,5 +30,12 @@ public class SecurityConfig {
                         .permitAll());
         // CSRF resta attivo (default): Thymeleaf aggiunge il token ai form con th:action.
         return http.build();
+    }
+
+    /** Algoritmo usato per cifrare le password e verificarle al login. */
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+
     }
 }

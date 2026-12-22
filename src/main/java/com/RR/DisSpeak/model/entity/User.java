@@ -4,6 +4,7 @@ import com.RR.DisSpeak.config.Status;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Data
 @NoArgsConstructor
@@ -21,6 +22,7 @@ public class User {
     @Column(name="email")
     private String email;
 
+    @ToString.Exclude
     @Column(name="password")
     private String password;
 

@@ -4,6 +4,7 @@ import com.RR.DisSpeak.config.Status;
 import com.RR.DisSpeak.dto.SignInDto;
 import com.RR.DisSpeak.model.entity.User;
 import com.RR.DisSpeak.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,10 +13,12 @@ import java.util.Optional;
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     /** Inizializza il servizio con il repository degli utenti. */
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     /** Imposta online l'utente esistente e restituisce la versione salvata. */
@@ -51,23 +54,12 @@ public class UserService {
         return userRepository.findByStatus(Status.ONLINE);
     }
 
-    /** Cerca un utente usando le credenziali ricevute, oppure restituisce null se non valido. */
-    public User loadUser(SignInDto signInDto) {
-        if (signInDto == null) {
-            return null;
-        }
-        Optional<User> checkUser = userRepository.findByUsernameAndPassword(signInDto.getUsername(), signInDto.getPassword());
-        if (checkUser.isPresent()) {
-            return checkUser.get();
-        }
-        return null;
-    }
 
     /** Crea e salva un utente con i dati di registrazione e stato iniziale offline. */
     public User registerUser(SignInDto signInDto) {
         return userRepository.save(new User(
                 signInDto.getUsername(),
-                signInDto.getPassword(),
+                passwordEncoder.encode(signInDto.getPassword()),
                 signInDto.getFullName(),
                 signInDto.getEmail(),
                 Status.OFFLINE
