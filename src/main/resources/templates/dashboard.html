@@ -14,6 +14,7 @@
 
     <!-- 1. Colonna dei server -->
     <nav class="ds-servers" aria-label="Server">
+
         <a th:each="s : ${servers}"
            th:href="@{/dashboard(server=${s.id})}"
            th:title="${s.name}"
@@ -54,7 +55,9 @@
             <span class="ds-avatar" aria-hidden="true"
                   th:text="${#strings.toUpperCase(#strings.substring(currentUser.username, 0, 1))}">U</span>
             <span class="ds-userbar-name" th:text="${currentUser.username}">utente</span>
-            <a class="ds-userbar-exit" th:href="@{/logout}">Esci</a>
+            <form th:action="@{/logout}" method="post" class="d-inline">
+                <button type="submit" class="ds-userbar-exit btn btn-link p-0">Esci</button>
+            </form>
         </footer>
     </aside>
 

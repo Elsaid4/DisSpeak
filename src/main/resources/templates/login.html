@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragment/layout :: head('Accedi')}"></head>
+<body class="ds-app">
+<main class="container" style="max-width: 420px; padding-top: 10vh;">
+    <h1 class="h3 mb-4">Accedi a DisSpeak</h1>
 
+    <div class="alert alert-danger" th:if="${param.error}">Username o password non validi.</div>
+    <div class="alert alert-success" th:if="${param.logout}">Sei uscito correttamente.</div>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" id="username" name="username" class="form-control mb-3" required autofocus>
+
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" name="password" class="form-control mb-4" required>
+
+        <button type="submit" class="btn ds-btn w-100">Accedi</button>
+    </form>
+    <p class="mt-3"><a th:href="@{/register}">Non hai un account? Registrati</a></p>
+</main>
 </body>
 </html>
