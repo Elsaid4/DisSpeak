@@ -1,11 +1,13 @@
 package com.RR.DisSpeak.service;
 
 import com.RR.DisSpeak.config.Status;
-import com.RR.DisSpeak.dto.SignInDto;
+import com.RR.DisSpeak.dto.RegisterForm;
+import com.RR.DisSpeak.exception.UserAlreadyExistsException;
 import com.RR.DisSpeak.model.entity.User;
 import com.RR.DisSpeak.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -56,15 +58,28 @@ public class UserService {
 
 
     /** Crea e salva un utente con i dati di registrazione e stato iniziale offline. */
-    public User registerUser(SignInDto signInDto) {
+    /** Registra un nuovo utente: controlla che username ed email siano liberi e cifra la password. */
+    @Transactional
+    public User registerUser(RegisterForm form) {
+        String username = form.getUsername().trim();
+        String email = form.getEmail().trim().toLowerCase();
+
+        if (userRepository.existsByUsername(username)) {
+            throw new UserAlreadyExistsException("username", "Username già in uso");
+        }
+        if (userRepository.existsByEmail(email)) {
+            throw new UserAlreadyExistsException("email", "Email già registrata");
+        }
+
         return userRepository.save(new User(
-                signInDto.getUsername(),
-                passwordEncoder.encode(signInDto.getPassword()),
-                signInDto.getFullName(),
-                signInDto.getEmail(),
+                username,
+                passwordEncoder.encode(form.getPassword()),
+                form.getFullName().trim(),
+                email,
                 Status.OFFLINE
         ));
     }
+
 
     /** Cerca un utente tramite ID e restituisce null se l'ID è nullo o non trovato. */
     public User find(Long id) {

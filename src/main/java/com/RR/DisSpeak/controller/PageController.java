@@ -29,7 +29,4 @@ public class PageController {
         return "messages";
     }
 
-    /** Mostra la pagina di accesso. */
-    @GetMapping("/login")
-    public String login() {return "login";}
 }

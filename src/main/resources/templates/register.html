@@ -1,10 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragment/layout :: head('Registrati')}"></head>
+<body class="ds-app ds-auth">
+<main class="ds-auth-card">
+    <h1 class="h3 mb-4">Crea un account</h1>
 
+    <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}">Errore</div>
+
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" th:field="*{username}" class="form-control"
+                   th:classappend="${#fields.hasErrors('username')} ? 'is-invalid'" autofocus>
+            <div class="invalid-feedback" th:errors="*{username}">Errore username</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" th:field="*{email}" class="form-control"
+                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:errors="*{email}">Errore email</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="fullName" class="form-label">Nome e cognome</label>
+            <input type="text" th:field="*{fullName}" class="form-control"
+                   th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:errors="*{fullName}">Errore nome</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-control"
+                   th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:errors="*{password}">Errore password</div>
+        </div>
+
+        <div class="mb-4">
+            <label for="confirmPassword" class="form-label">Conferma password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control"
+                   th:classappend="${#fields.hasErrors('confirmPassword')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:errors="*{confirmPassword}">Errore conferma</div>
+        </div>
+
+        <button type="submit" class="btn ds-btn w-100">Registrati</button>
+    </form>
+    <p class="mt-3 mb-0"><a th:href="@{/login}">Hai già un account? Accedi</a></p>
+</main>
 </body>
 </html>

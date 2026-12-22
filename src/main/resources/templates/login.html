@@ -7,6 +7,8 @@
 
     <div class="alert alert-danger" th:if="${param.error}">Username o password non validi.</div>
     <div class="alert alert-success" th:if="${param.logout}">Sei uscito correttamente.</div>
+    <div class="alert alert-success" th:if="${param.registered}">Registrazione completata: ora puoi accedere.</div>
+
 
     <form th:action="@{/login}" method="post">
         <label for="username" class="form-label">Username</label>

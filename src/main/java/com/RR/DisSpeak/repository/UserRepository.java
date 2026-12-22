@@ -11,6 +11,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findByStatus(Status status);
 
     Optional<User> findByUsername(String username);
-    Optional<User> findByIdAndStatus(int id, Status status);
     Optional<User> findById(Long id);
+    boolean existsByUsername(String username);
+    boolean existsByEmail(String email);
+
 }

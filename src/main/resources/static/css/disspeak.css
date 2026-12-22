@@ -178,3 +178,22 @@ html, body.ds-app {
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
 }
+
+/* Pagine di accesso e registrazione */
+body.ds-auth {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ds-panel);
+}
+.ds-auth-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 24px;
+    padding: 32px;
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-line);
+    border-radius: 12px;
+}
+
