@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragment/layout :: head('Accedi')}"></head>
-<body class="ds-app">
-<main class="container" style="max-width: 420px; padding-top: 10vh;">
+<body class="ds-app ds-auth">
+<main class="ds-auth-card">
     <h1 class="h3 mb-4">Accedi a DisSpeak</h1>
 
     <div class="alert alert-danger" th:if="${param.error}">Username o password non validi.</div>

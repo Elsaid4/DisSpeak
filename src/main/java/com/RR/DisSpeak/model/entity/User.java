@@ -1,6 +1,7 @@
 package com.RR.DisSpeak.model.entity;
 
 import com.RR.DisSpeak.config.Status;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,6 +23,7 @@ public class User {
     @Column(name="email", nullable = false, unique = true)
     private String email;
 
+    @JsonIgnore
     @ToString.Exclude
     @Column(name="password")
     private String password;

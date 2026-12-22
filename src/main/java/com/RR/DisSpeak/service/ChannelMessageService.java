@@ -1,5 +1,6 @@
 package com.RR.DisSpeak.service;
 
+import com.RR.DisSpeak.dto.response.MessageDto;
 import com.RR.DisSpeak.model.entity.ChannelMessage;
 import com.RR.DisSpeak.model.entity.Channel;
 import com.RR.DisSpeak.model.entity.User;
@@ -107,7 +108,7 @@ public class ChannelMessageService extends MessageService {
         message.setChannel(channel);
         message.setUser(user);
         ChannelMessage savedMessage = channelMessageRepository.save(message);
-        messagingTemplate.convertAndSend("/public/channel/" + channelId, savedMessage);
+        messagingTemplate.convertAndSend("/public/channel/" + channelId, MessageDto.from(savedMessage));
         return savedMessage;
     }
 }

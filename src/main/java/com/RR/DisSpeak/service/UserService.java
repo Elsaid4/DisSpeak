@@ -57,7 +57,6 @@ public class UserService {
     }
 
 
-    /** Crea e salva un utente con i dati di registrazione e stato iniziale offline. */
     /** Registra un nuovo utente: controlla che username ed email siano liberi e cifra la password. */
     @Transactional
     public User registerUser(RegisterForm form) {
