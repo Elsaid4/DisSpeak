@@ -15,6 +15,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.nio.file.AccessDeniedException;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -29,29 +30,21 @@ public class ServerService {
 
     /** Crea un server, assegna il creatore come amministratore e aggiunge il canale generale. */
     @Transactional
-    public Server createServer(CreateServerDto request) {
-        // 1. Verfica esistenza dell'utente proprietario
-        User owner = userRepository.findById(request.getOwnerId())
-                .orElseThrow(() -> new RuntimeException("Utente non trovato con ID: " + request.getOwnerId()));
+    public Server createServer(CreateServerDto request, Long ownerId) {
+        User owner = userRepository.findById(ownerId)
+                .orElseThrow(() -> new RuntimeException("Utente non trovato con ID: " + ownerId));
 
-        // 2. Salva il nuovo Server
         Server server = new Server();
-        server.setName(request.getName());
-        // Se hai aggiornato la relazione in Server come suggerito:
+        server.setName(request.getName().trim());
         server.setOwner(owner);
-        // Altrimenti se hai l'id numerico semplice:
-        // server.setOwner_id(owner.getId().intValue());
-
         Server savedServer = serverRepository.save(server);
 
-        // 3. Aggiungi l'utente creatore nella tabella 'server_members' con ruolo ADMIN
         ServerMembers member = new ServerMembers();
         member.setServer(savedServer);
         member.setUser(owner);
         member.setRole(Role.ADMIN);
         serverMembersRepository.save(member);
 
-        // 4. Crea il canale di testo predefinito (#generale)
         Channel defaultChannel = new Channel();
         defaultChannel.setName("generale");
         defaultChannel.setType(ChannelType.TEXT);
@@ -105,4 +98,12 @@ public class ServerService {
 
         return server;
     }
+
+    /** Verifica che l'utente sia iscritto al server, altrimenti nega l'accesso (403). */
+    public void checkMembership(Long serverId, Long userId) throws AccessDeniedException {
+        if (!serverMembersRepository.existsByServer_IdAndUser_Id(serverId, userId)) {
+            throw new AccessDeniedException("Non sei membro di questo server");
+        }
+    }
+
 }

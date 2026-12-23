@@ -2,10 +2,12 @@ package com.RR.DisSpeak.controller;
 
 import com.RR.DisSpeak.dto.MessageRequest;
 import com.RR.DisSpeak.dto.response.MessageDto;
-import com.RR.DisSpeak.model.entity.ChannelMessage;
+import com.RR.DisSpeak.security.DisSpeakUserDetails;
 import com.RR.DisSpeak.service.ChannelMessageService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,12 +26,15 @@ public class MessageController {
                 .toList());
     }
 
+    /** Invia un messaggio nel canale a nome dell'utente loggato e restituisce il messaggio salvato. */
     @PostMapping("/{channelId}/messages")
     public ResponseEntity<MessageDto> sendMessage(
             @PathVariable Long channelId,
-            @RequestBody MessageRequest request) {
+            @Valid @RequestBody MessageRequest request,
+            @AuthenticationPrincipal DisSpeakUserDetails currentUser) {
         return ResponseEntity.ok(MessageDto.from(
-                messageService.sendMessage(channelId, request.getContent(), request.getUserId())));
+                messageService.sendMessage(channelId, request.getContent().trim(), currentUser.getId())));
     }
+
 
 }

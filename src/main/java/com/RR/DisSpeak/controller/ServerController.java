@@ -1,15 +1,15 @@
 package com.RR.DisSpeak.controller;
 
 import com.RR.DisSpeak.dto.CreateServerDto;
-import com.RR.DisSpeak.dto.JoinServerDto;
 import com.RR.DisSpeak.dto.response.ChannelDto;
 import com.RR.DisSpeak.dto.response.ServerDto;
-import com.RR.DisSpeak.model.entity.Channel;
-import com.RR.DisSpeak.model.entity.Server;
+import com.RR.DisSpeak.security.DisSpeakUserDetails;
 import com.RR.DisSpeak.service.ChannelService;
 import com.RR.DisSpeak.service.ServerService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,25 +22,30 @@ public class ServerController {
     private final ServerService serverService;
     private final ChannelService channelService;
 
+    /** Crea un server di cui l'utente loggato diventa proprietario e amministratore. */
     @PostMapping
-    public ResponseEntity<ServerDto> createServer(@RequestBody CreateServerDto dto) {
-        return ResponseEntity.ok(ServerDto.from(serverService.createServer(dto)));
+    public ResponseEntity<ServerDto> createServer(
+            @Valid @RequestBody CreateServerDto dto,
+            @AuthenticationPrincipal DisSpeakUserDetails currentUser) {
+        return ResponseEntity.ok(ServerDto.from(serverService.createServer(dto, currentUser.getId())));
     }
 
+    /** Cerca server per nome, escludendo quelli a cui l'utente loggato è già iscritto. */
     @GetMapping("/search")
     public ResponseEntity<List<ServerDto>> searchServers(
             @RequestParam String query,
-            @RequestParam Long userId) {
-        return ResponseEntity.ok(serverService.searchServers(query, userId).stream()
+            @AuthenticationPrincipal DisSpeakUserDetails currentUser) {
+        return ResponseEntity.ok(serverService.searchServers(query, currentUser.getId()).stream()
                 .map(ServerDto::from)
                 .toList());
     }
 
+    /** Iscrive l'utente loggato al server indicato. */
     @PostMapping("/{serverId}/join")
     public ResponseEntity<ServerDto> joinServer(
             @PathVariable Long serverId,
-            @RequestBody JoinServerDto dto) {
-        return ResponseEntity.ok(ServerDto.from(serverService.joinServer(serverId, dto.getUserId())));
+            @AuthenticationPrincipal DisSpeakUserDetails currentUser) {
+        return ResponseEntity.ok(ServerDto.from(serverService.joinServer(serverId, currentUser.getId())));
     }
 
     @GetMapping("/{serverId}/channels")
