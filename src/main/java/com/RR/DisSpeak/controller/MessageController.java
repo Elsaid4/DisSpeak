@@ -20,8 +20,8 @@ public class MessageController {
     private final ChannelMessageService messageService;
 
     @GetMapping("/{channelId}/messages")
-    public ResponseEntity<List<MessageDto>> getChannelMessages(@PathVariable Long channelId) {
-        return ResponseEntity.ok(messageService.getMessagesForChannel(channelId).stream()
+    public ResponseEntity<List<MessageDto>> getChannelMessages(@PathVariable Long channelId, @AuthenticationPrincipal DisSpeakUserDetails currentUser) {
+        return ResponseEntity.ok(messageService.getMessagesForChannel(channelId, currentUser.getId()).stream()
                 .map(MessageDto::from)
                 .toList());
     }

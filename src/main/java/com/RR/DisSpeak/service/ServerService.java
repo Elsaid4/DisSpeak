@@ -13,9 +13,10 @@ import com.RR.DisSpeak.repository.ServerRepository;
 import com.RR.DisSpeak.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
-import java.nio.file.AccessDeniedException;
+
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -100,10 +101,18 @@ public class ServerService {
     }
 
     /** Verifica che l'utente sia iscritto al server, altrimenti nega l'accesso (403). */
-    public void checkMembership(Long serverId, Long userId) throws AccessDeniedException {
+    public void checkMembership(Long serverId, Long userId){
         if (!serverMembersRepository.existsByServer_IdAndUser_Id(serverId, userId)) {
             throw new AccessDeniedException("Non sei membro di questo server");
         }
     }
+
+    /** Verifica che l'utente sia membro del server a cui appartiene il canale. */
+    public void checkChannelMembership(Long channelId, Long userId) {
+        Channel channel = channelRepository.findById(channelId)
+                .orElseThrow(() -> new AccessDeniedException("Canale inesistente"));
+        checkMembership(channel.getServer().getId(), userId);
+    }
+
 
 }

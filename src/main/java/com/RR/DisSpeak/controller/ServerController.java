@@ -48,8 +48,10 @@ public class ServerController {
         return ResponseEntity.ok(ServerDto.from(serverService.joinServer(serverId, currentUser.getId())));
     }
 
+    /** Recupera i canali di un server. */
     @GetMapping("/{serverId}/channels")
-    public ResponseEntity<List<ChannelDto>> getServerChannels(@PathVariable Long serverId) {
+    public ResponseEntity<List<ChannelDto>> getServerChannels(@PathVariable Long serverId, @AuthenticationPrincipal DisSpeakUserDetails currentUser) {
+        serverService.checkMembership(serverId, currentUser.getId());
         return ResponseEntity.ok(channelService.getChannelsByServerId(serverId).stream()
                 .map(ChannelDto::from)
                 .toList());

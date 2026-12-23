@@ -18,6 +18,9 @@ import java.util.Optional;
 public class ChannelMessageService extends MessageService {
 
     @Autowired
+    private ServerService serverService;
+
+    @Autowired
     private ChannelMessageRepository channelMessageRepository;
 
     @Autowired
@@ -92,7 +95,8 @@ public class ChannelMessageService extends MessageService {
     }
 
     /** Recupera i messaggi del canale, usato dal controller per mostrarne la cronologia. */
-    public List<ChannelMessage> getMessagesForChannel(Long channelId) {
+    public List<ChannelMessage> getMessagesForChannel(Long channelId, Long userId) {
+        serverService.checkChannelMembership(channelId, userId);
         return channelMessageRepository.findByChannelId(channelId);
     }
 
@@ -100,6 +104,7 @@ public class ChannelMessageService extends MessageService {
     public ChannelMessage sendMessage(Long channelId, String content, Long userId) {
         Channel channel = channelRepository.findById(channelId)
                 .orElseThrow(() -> new RuntimeException("Canale non trovato: " + channelId));
+        serverService.checkMembership(channel.getServer().getId(), userId);
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("Utente non trovato: " + userId));
 
@@ -108,7 +113,7 @@ public class ChannelMessageService extends MessageService {
         message.setChannel(channel);
         message.setUser(user);
         ChannelMessage savedMessage = channelMessageRepository.save(message);
-        messagingTemplate.convertAndSend("/public/channel/" + channelId, MessageDto.from(savedMessage));
+        messagingTemplate.convertAndSend("/topic/channel/" + channelId, MessageDto.from(savedMessage));
         return savedMessage;
     }
 }
