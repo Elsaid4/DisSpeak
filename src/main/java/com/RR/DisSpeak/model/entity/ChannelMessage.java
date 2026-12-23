@@ -1,6 +1,5 @@
 package com.RR.DisSpeak.model.entity;
 
-import com.RR.DisSpeak.config.Status;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;

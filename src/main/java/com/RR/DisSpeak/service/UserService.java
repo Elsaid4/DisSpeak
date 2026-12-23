@@ -1,9 +1,9 @@
 package com.RR.DisSpeak.service;
 
-import com.RR.DisSpeak.config.Status;
 import com.RR.DisSpeak.dto.RegisterForm;
 import com.RR.DisSpeak.exception.UserAlreadyExistsException;
 import com.RR.DisSpeak.model.entity.User;
+import com.RR.DisSpeak.model.entity.enums.Status;
 import com.RR.DisSpeak.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

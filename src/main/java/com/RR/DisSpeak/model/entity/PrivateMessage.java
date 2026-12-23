@@ -1,6 +1,5 @@
 package com.RR.DisSpeak.model.entity;
 
-import com.RR.DisSpeak.config.Status;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -28,4 +27,9 @@ public class PrivateMessage {
     @ManyToOne
     @JoinColumn(name = "chat_id")
     private PrivateChat chat;
+
+    @PrePersist
+    protected void onCreate() {
+        this.timestamp = LocalDateTime.now();
+    }
 }

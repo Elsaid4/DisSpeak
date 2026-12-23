@@ -1,23 +1,19 @@
 package com.RR.DisSpeak.service;
 
-import java.time.LocalDateTime;
+import java.util.Optional;
 
-public abstract class MessageService {
+/**
+ * Operazioni comuni ai messaggi di canale e ai messaggi privati.
+ * @param <T> tipo di messaggio gestito (ChannelMessage o PrivateMessage)
+ */
+public abstract class MessageService<T> {
 
-    /** Salva un messaggio; l'implementazione definisce il tipo di messaggio supportato. */
-    public abstract void saveMessage(Object message);
+    /** Cerca un messaggio tramite id. */
+    public abstract Optional<T> findById(Long id);
 
-    /** Recupera un messaggio tramite ID, oppure null se non esiste. */
-    public abstract Object getMessageById(Long id);
+    /** Sostituisce il testo del messaggio. */
+    public abstract T updateContent(Long id, String newContent);
 
-    /** Elimina il messaggio identificato dall'ID. */
-    public abstract void deleteMessage(Long id);
-
-    /** Aggiorna il contenuto del messaggio identificato dall'ID. */
-    public abstract void updateMessage(Long id, String newContent);
-
-    /** Restituisce l'ora corrente per assegnarla ai messaggi. */
-    protected LocalDateTime getCurrentTimestamp() {
-        return LocalDateTime.now();
-    }
+    /** Elimina il messaggio. */
+    public abstract void delete(Long id);
 }

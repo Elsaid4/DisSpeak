@@ -11,10 +11,10 @@ import com.RR.DisSpeak.repository.ChannelRepository;
 import com.RR.DisSpeak.repository.ServerMembersRepository;
 import com.RR.DisSpeak.repository.ServerRepository;
 import com.RR.DisSpeak.repository.UserRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 
 import java.util.List;
@@ -107,12 +107,14 @@ public class ServerService {
         }
     }
 
-    /** Verifica che l'utente sia membro del server a cui appartiene il canale. */
-    public void checkChannelMembership(Long channelId, Long userId) {
+    /** Verifica che l'utente sia membro del server a cui appartiene il canale e restituisce il canale. */
+    public Channel checkChannelMembership(Long channelId, Long userId) {
         Channel channel = channelRepository.findById(channelId)
                 .orElseThrow(() -> new AccessDeniedException("Canale inesistente"));
         checkMembership(channel.getServer().getId(), userId);
+        return channel;
     }
+
 
 
 }

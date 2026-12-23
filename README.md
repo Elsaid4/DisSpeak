@@ -86,7 +86,7 @@ Requisiti: JDK 21 e PostgreSQL in ascolto sulla porta 5432.
 
   $env:DB_PASSWORD="la-tua-password"
 
-  .mvnw.cmd spring-boot:run
+  .\mvnw.cmd spring-boot:run
 
   ```
 
@@ -120,7 +120,7 @@ Richiedono il database attivo e `DB_PASSWORD` impostata.
 
 ```powershell
 
-.mvnw.cmd test
+.\mvnw.cmd test
 
 ```
 

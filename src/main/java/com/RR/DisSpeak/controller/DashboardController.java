@@ -13,4 +13,10 @@ public class DashboardController {
         model.addAttribute("servers", List.of());
         return "dashboard";
     }
+    /** La radice del sito porta alla dashboard (o al login, se non si è autenticati). */
+    @GetMapping("/")
+    public String root() {
+        return "redirect:/dashboard";
+    }
+
 }

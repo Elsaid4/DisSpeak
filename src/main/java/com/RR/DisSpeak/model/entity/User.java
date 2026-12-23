@@ -1,6 +1,6 @@
 package com.RR.DisSpeak.model.entity;
 
-import com.RR.DisSpeak.config.Status;
+import com.RR.DisSpeak.model.entity.enums.Status;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -31,7 +31,8 @@ public class User {
     @Column(name="full_name")
     private String fullName;
 
-    @Column(name="status")
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status")
     private Status status;
 
     public User(String username,String password, String fullName, String email , Status status) {

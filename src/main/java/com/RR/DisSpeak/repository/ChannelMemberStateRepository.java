@@ -4,5 +4,5 @@ import com.RR.DisSpeak.model.entity.ChannelMemberState;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ChannelMemberStateRepository extends JpaRepository<ChannelMemberState, Long> {
-     ChannelMemberState findByChannelIdAndUserId(int channelId, int userId);
+     ChannelMemberState findByChannelIdAndUserId(Long channelId, Long userId);
 }

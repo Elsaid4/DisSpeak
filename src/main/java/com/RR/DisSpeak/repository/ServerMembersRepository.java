@@ -1,6 +1,5 @@
 package com.RR.DisSpeak.repository;
 
-import com.RR.DisSpeak.model.entity.Server;
 import com.RR.DisSpeak.model.entity.ServerMembers;
 import org.springframework.data.jpa.repository.JpaRepository;
 
