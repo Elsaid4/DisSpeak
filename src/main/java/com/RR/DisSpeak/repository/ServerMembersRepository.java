@@ -8,4 +8,5 @@ import java.util.List;
 public interface ServerMembersRepository extends JpaRepository<ServerMembers, Long> {
     List<ServerMembers> findAllByUserId(Long userId);
     boolean existsByServer_IdAndUser_Id(Long serverId, Long userId);
+    List<ServerMembers> findAllByServer_Id(Long serverId);
 }

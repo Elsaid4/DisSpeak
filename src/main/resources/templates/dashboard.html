@@ -78,10 +78,10 @@
                 </p>
                 <article class="ds-message" th:each="m : ${messages}">
                     <span class="ds-avatar" aria-hidden="true"
-                          th:text="${#strings.toUpperCase(#strings.substring(m.user.username, 0, 1))}">U</span>
+                          th:text="${#strings.toUpperCase(#strings.substring(m.author.username, 0, 1))}">U</span>
                     <div>
                         <p class="ds-message-meta">
-                            <strong th:text="${m.user.username}">utente</strong>
+                            <strong th:text="${m.author.username}">utente</strong>
                             <time th:text="${#temporals.format(m.timestamp, 'HH:mm')}">12:00</time>
                         </p>
                         <p class="ds-message-body" th:text="${m.content}">Testo del messaggio</p>
@@ -103,11 +103,11 @@
     <aside class="ds-members" aria-label="Membri" th:if="${currentServer != null}">
         <h2 class="ds-side-title">Membri</h2>
         <ul class="ds-member-list">
-            <li class="ds-member" th:each="m : ${members}">
+            <li class="ds-member" th:each="mb : ${members}">
                 <span class="ds-status" aria-hidden="true"
-                      th:classappend="${m.user.status != null and m.user.status.name() == 'ONLINE'} ? 'is-online'"></span>
-                <span class="ds-member-name" th:text="${m.user.username}">utente</span>
-                <span class="ds-role" th:text="${m.role}">MEMBER</span>
+                      th:classappend="${mb.author.status != null and mb.author.status.name() == 'ONLINE'} ? 'is-online'"></span>
+                <span class="ds-member-name" th:text="${mb.author.username}">utente</span>
+                <span class="ds-role" th:text="${mb.role}">MEMBER</span>
             </li>
         </ul>
     </aside>

@@ -100,6 +100,13 @@ public class ServerService {
         return server;
     }
 
+    /** Restituisce i membri del server, solo se chi li chiede ne fa parte. */
+    public List<ServerMembers> getMembers(Long serverId, Long userId) {
+        checkMembership(serverId, userId);
+        return serverMembersRepository.findAllByServer_Id(serverId);
+    }
+
+
     /** Verifica che l'utente sia iscritto al server, altrimenti nega l'accesso (403). */
     public void checkMembership(Long serverId, Long userId){
         if (!serverMembersRepository.existsByServer_IdAndUser_Id(serverId, userId)) {
