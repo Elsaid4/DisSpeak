@@ -196,3 +196,16 @@ body.ds-auth {
     border: 1px solid var(--ds-line);
     border-radius: 12px;
 }
+
+/* Avvisi dopo un'azione (server creato, errore...) */
+.ds-flash {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1080;
+    margin: 0;
+}
+
+/* Pagina "Esplora server": un po' più larga del login */
+.ds-discover { max-width: 560px; }
