@@ -10,6 +10,8 @@
 -->
 
 <body class="ds-app">
+<div class="alert alert-danger ds-flash" role="alert" th:if="${error}" th:text="${error}"></div>
+<div class="alert alert-success ds-flash" role="status" th:if="${notice}" th:text="${notice}"></div>
 <div class="ds-shell">
 
     <!-- 1. Colonna dei server -->
@@ -26,6 +28,8 @@
         <button type="button" class="ds-server ds-server-add"
                 data-bs-toggle="modal" data-bs-target="#createServerModal"
                 aria-label="Crea un server">+</button>
+        <a class="ds-server ds-server-add" th:href="@{/servers/discover}"
+           title="Esplora server" aria-label="Esplora server">&#128269;</a>
     </nav>
 
     <!-- 2. Canali del server selezionato -->

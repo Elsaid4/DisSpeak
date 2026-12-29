@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragment/layout :: head('Esplora server')}"></head>
+<body class="ds-app ds-auth">
+<main class="ds-auth-card ds-discover">
+    <h1 class="h4 mb-3">Esplora server</h1>
+
+    <form th:action="@{/servers/discover}" method="get" class="d-flex gap-2 mb-3" role="search">
+        <input type="search" name="query" class="form-control" th:value="${query}"
+               placeholder="Nome del server" aria-label="Nome del server" autofocus>
+        <button type="submit" class="btn ds-btn">Cerca</button>
+    </form>
+
+    <p class="ds-empty px-0" th:if="${query != null and !#strings.isEmpty(query) and #lists.isEmpty(results)}">
+        Nessun server trovato con questo nome (quelli a cui sei già iscritto non compaiono).
+    </p>
+
+    <ul class="list-group mb-3" th:unless="${#lists.isEmpty(results)}">
+        <li class="list-group-item d-flex align-items-center gap-2" th:each="s : ${results}">
+            <span class="flex-grow-1">
+                <strong th:text="${s.name}">Nome</strong>
+                <small class="text-muted d-block" th:text="'di ' + ${s.ownerUsername}">di utente</small>
+            </span>
+            <form th:action="@{/servers/{id}/join(id=${s.id})}" method="post">
+                <button type="submit" class="btn btn-sm ds-btn">Entra</button>
+            </form>
+        </li>
+    </ul>
+
+    <a th:href="@{/dashboard}">&larr; Torna alla dashboard</a>
+</main>
+</body>
+</html>
