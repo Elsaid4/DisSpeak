@@ -105,8 +105,8 @@
         <ul class="ds-member-list">
             <li class="ds-member" th:each="mb : ${members}">
                 <span class="ds-status" aria-hidden="true"
-                      th:classappend="${mb.author.status != null and mb.author.status.name() == 'ONLINE'} ? 'is-online'"></span>
-                <span class="ds-member-name" th:text="${mb.author.username}">utente</span>
+                      th:classappend="${mb.user.status != null and mb.user.status.name() == 'ONLINE'} ? 'is-online'"></span>
+                <span class="ds-member-name" th:text="${mb.user.username}">utente</span>
                 <span class="ds-role" th:text="${mb.role}">MEMBER</span>
             </li>
         </ul>
